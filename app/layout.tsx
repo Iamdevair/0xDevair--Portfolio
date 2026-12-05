@@ -1,86 +1,58 @@
 import type { Metadata } from 'next'
-import { Inter, Outfit, JetBrains_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plex-sans',
   display: 'swap',
 })
 
-const outfit = Outfit({
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-outfit',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains',
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-mono',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://0xdevair.xyz'),
+  metadataBase: new URL('https://0x-devair-portfolio.vercel.app'),
   title: {
-    default: 'Devair — Blockchain Developer & Economic Intelligence Architect',
-    template: '%s | 0xdevair',
+    default: 'Emmanuel Okechi (Devair) — Smart Contract & Agentic Finance Engineer',
+    template: '%s | Emmanuel Okechi (Devair)',
   },
   description:
-    'I design economic systems built on mathematics and Solidity, engineered to outlast time. Smart contract infrastructure, DeFi protocol design, and the foundations of agentic autonomous finance.',
+    'Solidity & DeFi protocol engineer building Uniswap v4 hooks, AI-assisted smart contract audit tooling (DeTest, PrePosv), and policy-gated agentic payment infrastructure (x402, ERC-8004, MCP).',
   keywords: [
-    'blockchain developer',
-    'smart contracts',
+    'Smart Contract Developer',
     'Solidity',
-    'DeFi',
-    'Web3',
-    'economic intelligence',
-    'autonomous finance',
+    'DeFi Protocol Engineer',
+    'Uniswap v4 Hooks',
     'Foundry',
-    'Hardhat',
-    '0xdevair',
+    'Smart Contract Security',
+    'MCP',
+    'x402',
+    'ERC-8004',
+    'Iamdevair',
+    'Emmanuel Okechi',
   ],
-  authors: [{ name: 'Devair', url: 'https://github.com/thenameisdevair' }],
+  authors: [{ name: 'Emmanuel Okechi (Devair)', url: 'https://github.com/Iamdevair' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://0xdevair.xyz',
-    siteName: '0xdevair',
-    title: 'Devair — Blockchain Developer & Economic Intelligence Architect',
+    url: 'https://0x-devair-portfolio.vercel.app',
+    siteName: 'Emmanuel Okechi (Devair)',
+    title: 'Emmanuel Okechi (Devair) — Smart Contract & Agentic Finance Engineer',
     description:
-      'I design economic systems built on mathematics and Solidity, engineered to outlast time.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: '0xdevair — Blockchain Developer & Economic Intelligence Architect',
-      },
-    ],
+      'Deterministic smart contract protocols, AI-assisted security tooling, and policy-gated agent infrastructure.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Devair — Blockchain Developer & Economic Intelligence Architect',
+    title: 'Emmanuel Okechi (Devair) — Smart Contract & Agentic Finance Engineer',
     description:
-      'I design economic systems built on mathematics and Solidity, engineered to outlast time.',
-    creator: '@0xdevair',
-    images: ['/og-image.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
+      'Uniswap Hook Incubator (UHI11) · Web3Bridge Cohort XIV · Lendvest Bug Bounty Researcher.',
+    creator: '@Iamdevair',
   },
 }
 
@@ -90,11 +62,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="bg-bg-primary text-text-primary antialiased">{children}</body>
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }

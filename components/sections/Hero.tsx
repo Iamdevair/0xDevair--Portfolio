@@ -1,151 +1,95 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { siteConfig } from '@/content/siteConfig'
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: 'easeOut', delay },
-  }),
-}
+import { proofItems } from '@/content/proof'
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center section"
-      style={{ paddingTop: '8rem', paddingBottom: '6rem' }}
-    >
-      {/* Ambient glow behind hero */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse, hsla(332, 51%, 72%, 0.06) 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
+    <section id="hero" className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+      <div className="hero-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
 
-      <div className="container-inner relative z-10 w-full">
-        <div className="max-w-3xl">
-          {/* Eyebrow */}
-          <motion.div
-            custom={0}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="flex items-center gap-3 mb-8"
-          >
-            <span className="section-eyebrow" style={{ marginBottom: 0 }}>
-              {siteConfig.handle}
-            </span>
-            <span className="mono-label" style={{ color: 'var(--text-tertiary)' }}>
-              ·
-            </span>
-            <span className="mono-label">Blockchain Developer</span>
-          </motion.div>
+      <div className="spec-container relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+          {/* Left 7 columns — Direct engineering statement */}
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-surface border border-rule mb-6">
+              <span className="w-2 h-2 rounded-full bg-jade" aria-hidden="true" />
+              <span className="font-mono text-xs text-ink-secondary">
+                Open to remote Smart Contract, DeFi &amp; Agentic Infra roles
+              </span>
+            </div>
 
-          {/* Primary headline */}
-          <motion.h1
-            custom={0.1}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="font-display font-bold mb-6 leading-tight"
-            style={{
-              fontSize: 'clamp(2.2rem, 6vw, 4rem)',
-              color: 'var(--text-primary)',
-            }}
-          >
-            Building economic systems{' '}
-            <span className="gradient-text">engineered to outlast time.</span>
-          </motion.h1>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-tight text-ink-primary leading-[1.14] mb-6 max-w-[22ch]">
+              Smart contract protocols and deterministic infrastructure for autonomous finance.
+            </h1>
 
-          {/* Thesis */}
-          <motion.p
-            custom={0.2}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="text-lg mb-3"
-            style={{
-              color: 'var(--text-secondary)',
-              lineHeight: 1.7,
-              maxWidth: '640px',
-            }}
-          >
-            {siteConfig.thesis}
-          </motion.p>
+            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[60ch] mb-8">
+              {siteConfig.thesis}
+            </p>
 
-          {/* Forward signal */}
-          <motion.p
-            custom={0.3}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mono-label mb-10"
-            style={{ maxWidth: '560px', lineHeight: 1.6 }}
-          >
-            {siteConfig.forwardSignal}
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            custom={0.4}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="flex flex-wrap gap-4"
-          >
-            <a href="#projects" className="btn-primary">
-              View Projects
-            </a>
-            <a href="#writing" className="btn-ghost">
-              Read Writing
-            </a>
-            <a
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-              style={{ gap: '0.4rem' }}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
+            <div className="flex flex-wrap items-center gap-3.5">
+              <a href="#projects" className="btn-copper">
+                Inspect Shipped Systems
+              </a>
+              <Link href="/cv" className="btn-outline">
+                Read Full CV
+              </Link>
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline font-mono text-xs"
               >
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </motion.div>
+                github.com/{siteConfig.handle}
+              </a>
+            </div>
+          </div>
 
-          {/* Three pillars — below CTAs */}
-          <motion.div
-            custom={0.55}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="flex flex-wrap gap-x-8 gap-y-2 mt-16 pt-10"
-            style={{ borderTop: '1px solid var(--border-subtle)' }}
+          {/* Right 5 columns — The memorable element: Verified Engineering Ledger */}
+          <aside
+            aria-label="Verified credentials and engineering record"
+            className="lg:col-span-5 spec-panel overflow-hidden"
           >
-            {siteConfig.pillars.map((pillar) => (
-              <div key={pillar.label} className="flex items-center gap-2">
-                <span
-                  className="w-1.5 h-1.5 rounded-full"
-                  style={{ background: 'var(--cherry-pink)' }}
-                />
-                <span className="mono-label" style={{ color: 'var(--text-secondary)' }}>
-                  {pillar.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
+            <div className="px-5 py-3.5 border-b border-rule flex items-center justify-between bg-canvas/50">
+              <span className="font-mono text-xs text-ink-secondary">
+                engineering_record.toml
+              </span>
+              <span className="font-mono text-[11px] text-jade">verified · 2026</span>
+            </div>
+
+            <div className="divide-y divide-ruleSubtle">
+              {proofItems.map((item) => {
+                const inner = (
+                  <div className="px-5 py-4 transition-colors hover:bg-surfaceHover/60">
+                    <div className="flex items-baseline justify-between gap-3 mb-1">
+                      <span className="text-sm font-semibold text-ink-primary">
+                        {item.title}
+                      </span>
+                      <span className="font-mono text-xs text-copper shrink-0">
+                        {item.metric}
+                      </span>
+                    </div>
+                    <p className="text-xs text-ink-secondary leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                )
+
+                return item.href ? (
+                  <a
+                    key={item.title}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block no-underline"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div key={item.title}>{inner}</div>
+                )
+              })}
+            </div>
+          </aside>
         </div>
       </div>
     </section>

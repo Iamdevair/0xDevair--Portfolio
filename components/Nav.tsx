@@ -1,75 +1,38 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import Link from 'next/link'
 import { siteConfig } from '@/content/siteConfig'
 
 const navLinks = [
-  { label: 'Build', href: '#projects' },
-  { label: 'Write', href: '#writing' },
-  { label: 'Think', href: '#thinking' },
-  { label: 'Vision', href: '#vision' },
-  { label: 'Connect', href: '#connect' },
+  { label: 'Systems', href: '/#projects' },
+  { label: 'Security', href: '/#security' },
+  { label: 'Writing', href: '/#writing' },
+  { label: 'Stack', href: '/#about' },
+  { label: 'Contact', href: '/#connect' },
 ]
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
-  }, [])
-
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled
-          ? 'rgba(10, 10, 10, 0.92)'
-          : 'transparent',
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
-      }}
-    >
-      <div className="container-inner">
-        <nav
-          className="flex items-center justify-between"
-          style={{ height: '64px' }}
-          aria-label="Main navigation"
-        >
-          {/* Logo */}
-          <a
-            href="#hero"
-            className="mono-label hover:text-cherry-pink transition-colors"
-            style={{ color: 'var(--text-primary)', textDecoration: 'none', fontSize: '0.8rem' }}
+    <header className="no-print sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-rule">
+      <div className="spec-container">
+        <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
+          <Link
+            href="/"
+            className="flex items-baseline gap-2 text-ink-primary no-underline hover:text-copper transition-colors"
           >
-            {siteConfig.handle}
-            <span style={{ color: 'var(--cherry-pink)' }}>.</span>
-            <span style={{ color: 'var(--text-secondary)' }}>xyz</span>
-          </a>
+            <span className="font-semibold tracking-tight text-sm">Emmanuel Okechi</span>
+            <span className="font-mono text-xs text-ink-muted">@{siteConfig.handle}</span>
+          </Link>
 
-          {/* Desktop links */}
-          <ul
-            className="hidden md:flex items-center gap-8 list-none"
-            style={{ margin: 0, padding: 0 }}
-          >
+          <ul className="hidden md:flex items-center gap-7 list-none">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="mono-label transition-colors duration-200"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'var(--text-secondary)',
-                    fontSize: '0.72rem',
-                  }}
-                  onMouseEnter={(e) =>
-                    ((e.target as HTMLElement).style.color = 'var(--cherry-pink)')
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.target as HTMLElement).style.color = 'var(--text-secondary)')
-                  }
+                  className="text-sm text-ink-secondary hover:text-ink-primary transition-colors no-underline"
                 >
                   {link.label}
                 </a>
@@ -77,77 +40,70 @@ export default function Nav() {
             ))}
           </ul>
 
-          {/* GitHub CTA */}
-          <a
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex btn-ghost"
-            style={{ padding: '0.4rem 1rem', fontSize: '0.75rem' }}
-          >
-            GitHub
-          </a>
+          <div className="hidden md:flex items-center gap-3">
+            <Link href="/cv" className="btn-outline !py-1.5 !px-3.5 !text-xs font-mono">
+              CV / Resume
+            </Link>
+            <a
+              href={siteConfig.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-copper !py-1.5 !px-3.5 !text-xs"
+            >
+              GitHub
+            </a>
+          </div>
 
-          {/* Mobile menu toggle */}
           <button
-            className="md:hidden"
+            type="button"
+            className="md:hidden text-ink-primary p-2"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--text-primary)',
-              padding: '0.5rem',
-            }}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               {menuOpen ? (
                 <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" />
               ) : (
                 <>
-                  <line x1="3" y1="6" x2="21" y2="6" strokeLinecap="round" />
+                  <line x1="3" y1="7" x2="21" y2="7" strokeLinecap="round" />
                   <line x1="3" y1="12" x2="21" y2="12" strokeLinecap="round" />
-                  <line x1="3" y1="18" x2="21" y2="18" strokeLinecap="round" />
+                  <line x1="3" y1="17" x2="21" y2="17" strokeLinecap="round" />
                 </>
               )}
             </svg>
           </button>
         </nav>
 
-        {/* Mobile menu */}
         {menuOpen && (
-          <div
-            className="md:hidden pb-6"
-            style={{ borderTop: '1px solid var(--border-subtle)' }}
-          >
-            <ul className="list-none flex flex-col gap-4 pt-4" style={{ margin: 0, padding: 0 }}>
+          <div className="md:hidden py-4 border-t border-ruleSubtle">
+            <ul className="list-none flex flex-col gap-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="mono-label"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'var(--text-secondary)',
-                      fontSize: '0.8rem',
-                      display: 'block',
-                    }}
+                    className="block py-1 text-sm text-ink-secondary hover:text-ink-primary no-underline"
                     onClick={() => setMenuOpen(false)}
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li>
+              <li className="pt-2 flex gap-3">
+                <Link
+                  href="/cv"
+                  className="btn-outline !py-1.5 !px-3 !text-xs font-mono"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  CV / Resume
+                </Link>
                 <a
                   href={siteConfig.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mono-label"
-                  style={{ color: 'var(--cherry-pink)', textDecoration: 'none', fontSize: '0.8rem' }}
+                  className="btn-copper !py-1.5 !px-3 !text-xs"
                 >
-                  GitHub ↗
+                  GitHub
                 </a>
               </li>
             </ul>

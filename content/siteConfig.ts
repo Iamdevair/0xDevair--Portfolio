@@ -1,98 +1,92 @@
-// ============================================================
-// siteConfig.ts — The single source of truth for 0xdevair.xyz
-// Edit this file to update identity, links, proof, and stack.
-// Never scatter these values across components.
-// ============================================================
-
 export const siteConfig = {
-  // ── Identity ──────────────────────────────────────────────
-  name: 'Devair',
-  handle: '0xdevair',
-  primaryRole: 'Blockchain Developer',
-  secondaryRole: 'Economic Intelligence Architect',
-  headline: 'Devair — Blockchain Developer & Economic Intelligence Architect',
-  thesis: 'I design economic systems built on mathematics and Solidity, engineered to outlast time.',
+  name: 'Emmanuel Okechi',
+  alias: 'Devair',
+  handle: 'Iamdevair',
+  primaryRole: 'Smart Contract & DeFi Protocol Engineer',
+  secondaryRole: 'Agentic Finance & Security Tooling',
+  headline: 'Emmanuel Okechi (Devair) — Smart Contract, DeFi & Agentic Finance Engineer',
+  thesis:
+    'I engineer deterministic smart contract protocols, AI-assisted security tooling, and policy-gated infrastructure where autonomous agents propose and contracts settle.',
   forwardSignal:
-    'Currently: smart contract infrastructure, DeFi protocol design, and the foundations of agentic autonomous finance.',
+    'Uniswap Hook Incubator (UHI11) · Web3Bridge Cohort XIV Alumnus · Lendvest Bug Bounty Researcher',
 
-  // ── Identities (About pillars) ────────────────────────────
-  pillars: [
-    {
-      label: 'Builder',
-      description:
-        'Designing and shipping smart contract systems from architecture through deployment and testing.',
-    },
-    {
-      label: 'Researcher',
-      description:
-        'Studying cryptographic primitives, protocol economics, and the mathematics of decentralised systems.',
-    },
-    {
-      label: 'Writer',
-      description:
-        'Translating technical depth into clear, durable ideas for builders and thinkers in the Web3 space.',
-    },
-  ],
-
-  // ── About paragraphs ─────────────────────────────────────
   about: {
     primary:
-      'I am building toward Economic Intelligence Systems Architecture — the design of resilient economic systems that combine mathematical reasoning, smart contract implementation, agentic AI, and durable infrastructure thinking. Every project, essay, and diagram I produce is a step toward that.',
+      'My work sits at the intersection of DeFi mechanism design, smart contract security, and autonomous agent execution. From Uniswap v4 dynamic-fee hooks and modular ERC-2535 Diamond systems to MCP servers and x402 payment rails, I build systems around explicit invariants and verifiable trust boundaries.',
     secondary:
-      'Agentic AI is not a buzzword to me. It is the entry point to a different kind of economic future — one where systems execute with precision, adapt to market structure, and operate without requiring constant human intervention. My work is preparation for that future.',
+      'Every protocol I ship is paired with Foundry fuzz and invariant tests, clear architectural documentation, and an auditor mindset shaped by building open-source security tools (DeTest, PrePosv, SPECTRA) and hunting real vulnerabilities.',
   },
 
-  // ── GitHub ────────────────────────────────────────────────
   github: {
-    username: 'thenameisdevair',
+    username: 'Iamdevair',
     apiEndpoint: '/api/github',
   },
 
-  // ── Medium ───────────────────────────────────────────────
   medium: {
-    username: '@0xdevair',
-    feedUrl: 'https://medium.com/feed/@0xdevair',
+    username: '@iamdevair',
+    feedUrl: 'https://medium.com/feed/@iamdevair',
     apiEndpoint: '/api/medium',
   },
 
-  // ── Social links ─────────────────────────────────────────
   links: {
-    github: 'https://github.com/thenameisdevair',
-    twitter: 'https://twitter.com/0xdevair',
+    github: 'https://github.com/Iamdevair',
+    twitter: 'https://x.com/Iamdevair',
     telegram: 'https://t.me/OxDevair',
-    medium: 'https://medium.com/@0xdevair',
+    medium: 'https://iamdevair.medium.com',
     dune: 'https://dune.com/devair_md',
     email: 'mailto:okechiemmanuel23@gmail.com',
+    cv: '/cv',
   },
 
-  // ── Build stack layers ───────────────────────────────────
   stack: [
     {
-      layer: 'Protocol Design',
-      items: ['System architecture', 'Mechanism design', 'Mathematical modelling', 'Tokenomics'],
-    },
-    {
-      layer: 'Smart Contract Development',
-      items: ['Solidity', 'Foundry', 'Hardhat', 'OpenZeppelin', 'EIP standards'],
-    },
-    {
-      layer: 'Security & Testing',
+      layer: 'Smart Contracts & DeFi',
       items: [
-        'Fuzz testing',
-        'Invariant testing',
-        'CEI pattern',
-        'Reentrancy guards',
-        'Merkle proofs',
-        'ECDSA / EIP-712',
+        'Solidity',
+        'Foundry (Forge, Fuzz & Invariant Testing)',
+        'Hardhat',
+        'Uniswap v4 Hooks',
+        'ERC-2535 Diamond Proxy',
+        'OpenZeppelin',
+        'EIP-712 / ECDSA',
+        'Multisig & Timelocks',
       ],
     },
     {
-      layer: 'Data & Analytics',
-      items: ['Python', 'Web3.py', 'Dune Analytics', 'The Graph', 'On-chain research'],
+      layer: 'Agentic Infrastructure',
+      items: [
+        'MCP (Model Context Protocol)',
+        'x402 Payment Rails',
+        'ERC-8004 Agent Identity',
+        'ERC-7857 iNFTs',
+        'CrewAI',
+        'Policy-Gated Execution (KeeperHub)',
+        '0G Decentralized Storage',
+      ],
     },
     {
-      layer: 'Infrastructure',
-      items: ['Alchemy', 'Infura', 'QuickNode', 'IPFS', 'Vercel', 'Next.js'],
+      layer: 'Security & Auditing',
+      items: [
+        'Manual Code Review',
+        'Vulnerability Research',
+        'Automated Foundry Audit Workflows',
+        'Symbolic-Path Threat Analysis',
+        'CEI & Accounting Invariants',
+        'Onchain Recon (Nansen CLI)',
+      ],
+    },
+    {
+      layer: 'Full-Stack & Data',
+      items: [
+        'TypeScript',
+        'Python',
+        'Next.js (App Router)',
+        'React',
+        'FastAPI',
+        'ethers.js / Web3.py',
+        'Dune Analytics',
+        'Docker',
+      ],
     },
   ],
 } as const

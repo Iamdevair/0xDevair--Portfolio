@@ -1,44 +1,37 @@
-// ============================================================
-// proof.ts — Proof strip items shown below the hero.
-// Keep these high-signal and accurate. Each item is one
-// short, scannable claim. Do not pad with weak metrics.
-// ============================================================
-
 export type ProofItem = {
-  label: string
-  value: string
-  description?: string
+  metric: string
+  title: string
+  detail: string
+  href?: string
+  status?: 'verified' | 'shipped'
 }
 
 export const proofItems: ProofItem[] = [
   {
-    value: '15K+',
-    label: 'Audience reached',
-    description: 'Across Medium, X, and Telegram',
+    metric: 'UHI11',
+    title: 'Uniswap Hook Incubator',
+    detail: 'Completed Atrium Academy / Uniswap Foundation cohort & shipped CuratorVault hook',
+    href: 'https://github.com/Iamdevair/curator-vault',
+    status: 'shipped',
   },
   {
-    value: '5K+',
-    label: 'Users onboarded',
-    description: 'Into Web3 systems and tools',
+    metric: '1 Unique + 7 Dupes',
+    title: 'Lendvest Bug Bounty',
+    detail: 'Confirmed valid Low (F-14 accounting drift) + 7 valid duplicates cross-referenced on HackenProof',
+    status: 'verified',
   },
   {
-    value: '7-Contract',
-    label: 'ARES Protocol',
-    description: 'Secure treasury execution system, 21 passing Foundry tests',
+    metric: '34+ Stars',
+    title: 'Open-Source AI & Audit Tooling',
+    detail: 'timesfm3-mcp (16★), DeTest (15★), and PrePosv (3★, endorsed by auditor Pashov)',
+    href: 'https://github.com/Iamdevair/DeTest',
+    status: 'shipped',
   },
   {
-    value: 'TrustVault',
-    label: 'Milestone escrow system',
-    description: 'Full Hardhat + Foundry test suite with invariant testing',
-  },
-  {
-    value: 'Cohort XIV',
-    label: 'Web3Bridge',
-    description: 'Active smart contract developer in training',
-  },
-  {
-    value: 'Open source',
-    label: 'All major work public',
-    description: 'Every system built in the open',
+    metric: 'Cohort XIV',
+    title: 'Web3Bridge Alumnus',
+    detail: 'Graduated intensive Solidity & protocol engineering cohort in Lagos (May 2026)',
+    href: 'https://github.com/Iamdevair/ARES-Protocol',
+    status: 'verified',
   },
 ]

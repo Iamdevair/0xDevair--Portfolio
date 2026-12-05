@@ -1,69 +1,70 @@
-// ============================================================
-// thinking.ts — Curated "How I Think" entries.
-// Add new entries here. No layout code changes required.
-// Each entry links to a deeper resource: Miro, GitHub, note.
-// ============================================================
-
-export type ThinkingType = 'architecture' | 'math' | 'design' | 'research' | 'note'
-
-export type ThinkingEntry = {
-  title: string
+export type SecurityFindingSummary = {
+  program: string
+  period: string
   summary: string
-  type: ThinkingType
-  url?: string
-  tags: string[]
-  date?: string
+  highlights: string[]
 }
 
-export const thinkingEntries: ThinkingEntry[] = [
+export const securityResearch: SecurityFindingSummary = {
+  program: 'Lendvest Smart Contract Bug Bounty',
+  period: 'Apr – May 2026',
+  summary:
+    'Independent security review of Lendvest lending, liquidation, and Aave integration contracts, cross-referenced against the HackenProof audit contest.',
+  highlights: [
+    'Confirmed Valid Low (F-14): Identified totalLenderQTUnutilized accounting drift across lending operations.',
+    '7 Independently Discovered Valid Duplicates: Uncovered RAY vs. WAD scale mismatch (F-01), emergencyClaimCLAave underflow (F-03), LiquidationProxy phantom quoteToken (F-04), epoch rollover MAX_ORDERS bypass (F-05), Chainlink Functions LINK drain (F-07), rescue-path Aave withdrawal skip (F-08), and unmatched collateral accounting.',
+  ],
+}
+
+export type ArchitectureEntry = {
+  title: string
+  category: string
+  summary: string
+  url: string
+  linkLabel: string
+  tags: string[]
+  date: string
+}
+
+export const thinkingEntries: ArchitectureEntry[] = [
   {
-    title: 'ARES Protocol — System Architecture',
+    title: 'ARES Protocol — 7-Contract Treasury Architecture',
+    category: 'System Diagram',
     summary:
-      'How I designed a 7-contract secure treasury execution system with layered trust boundaries, multisig governance, signature verification, Merkle distribution, and a timelock queue. Every component justifies its existence.',
-    type: 'architecture',
-    url: 'https://miro.com/app/board/uXjVG1ApT10=/', // replace with public board link
-    tags: ['solidity', 'multisig', 'treasury', 'security'],
-    date: '2026-03',
+      'Layered trust boundaries across AresProtocol, MultisigAuth, SigVerifier, Timelock Queue, Vault, MerkleDistributor, and Guard — backed by 21 Foundry tests.',
+    url: 'https://miro.com/app/board/uXjVG1ApT10=/',
+    linkLabel: 'Inspect Miro board',
+    tags: ['Solidity', 'Multisig', 'Merkle', 'Timelock'],
+    date: 'Mar 2026',
   },
   {
-    title: 'TrustVault — Milestone Escrow Design',
+    title: 'TrustVault — Milestone Escrow & Reputation Isolation',
+    category: 'System Diagram',
     summary:
-      'A milestone-based escrow and reputation system. The architecture separates factory logic from escrow execution, dispute resolution from reputation scoring — each boundary chosen to isolate failure modes.',
-    type: 'architecture',
-    url: 'https://miro.com/app/board/uXjVG1GVIdI=/', // replace with public board link
-    tags: ['escrow', 'reputation', 'factory pattern', 'invariants'],
-    date: '2026-02',
+      'Separating factory deployment from escrow execution and dispute resolution from reputation scoring so failure modes remain strictly isolated.',
+    url: 'https://miro.com/app/board/uXjVG1GVIdI=/',
+    linkLabel: 'Inspect Miro board',
+    tags: ['Escrow', 'Invariants', 'Foundry', 'Hardhat'],
+    date: 'Feb 2026',
   },
   {
-    title: 'keccak256 Collision Attacks on encodePacked',
+    title: 'Balancer V2 LBP Mathematical & Contract Code Review',
+    category: 'Protocol Teardown',
     summary:
-      'Why abi.encodePacked is dangerous with dynamic types, how a malicious actor can construct two inputs that hash identically, and why abi.encode is the correct primitive for signature payloads.',
-    type: 'math',
-    tags: ['cryptography', 'keccak256', 'solidity', 'security'],
-    date: '2026-01',
+      'First-principles derivation of weighted math schedules in Liquidity Bootstrapping Pools mapped directly to Balancer V2 vault and pool Solidity contracts.',
+    url: 'https://iamdevair.medium.com',
+    linkLabel: 'Read on Medium',
+    tags: ['AMM Math', 'Balancer V2', 'DeFi', 'Code Review'],
+    date: 'Apr 2026',
   },
   {
-    title: 'CEI Pattern as a Trust Model',
+    title: 'Composable ERC-8004 Multi-Agent Provenance',
+    category: 'Agent Infrastructure',
     summary:
-      'Checks-Effects-Interactions is not a style guide — it is a statement about trust boundaries. Writing state before calling external contracts encodes the assumption that external code should not be trusted to preserve your invariants.',
-    type: 'design',
-    tags: ['reentrancy', 'CEI', 'security patterns', 'invariants'],
-    date: '2026-01',
-  },
-  {
-    title: 'EIP-712 Domain Separation — Why it Exists',
-    summary:
-      'Typed structured data signing prevents signature replay across protocols and chains. The domain separator binds a signature to a specific contract, chain, and version. Without it, a valid ARES signature would be valid on any compatible protocol.',
-    type: 'math',
-    tags: ['EIP-712', 'ECDSA', 'signatures', 'security'],
-    date: '2025-12',
-  },
-  {
-    title: 'Autonomous Finance — What I Am Building Toward',
-    summary:
-      'Economic systems that execute without human intervention, grounded in mathematics, expressed in Solidity, augmented by agentic AI. Not DeFi automation — a different epistemic level. Notes on the long arc.',
-    type: 'research',
-    tags: ['autonomous finance', 'AI agents', 'economic systems', 'long-term'],
-    date: '2026-03',
+      'Designing on-chain identity, service attestations, IPFS provenance, and deny-by-default KeeperHub settlement for autonomous agent networks.',
+    url: 'https://github.com/Iamdevair/erc8004-network-indexer',
+    linkLabel: 'View indexer repo',
+    tags: ['ERC-8004', 'x402', 'IPFS', 'Agents'],
+    date: 'Jul 2026',
   },
 ]

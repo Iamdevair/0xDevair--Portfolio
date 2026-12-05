@@ -7,9 +7,6 @@ const nextConfig = {
       { protocol: 'https', hostname: 'cdn-images-1.medium.com' },
     ],
   },
-  experimental: {
-    serverComponentsExternalPackages: ['rss-parser'],
-  },
 }
 
 module.exports = nextConfig

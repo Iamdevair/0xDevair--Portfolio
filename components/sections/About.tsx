@@ -1,136 +1,69 @@
-import FadeIn from '@/components/FadeIn'
 import { siteConfig } from '@/content/siteConfig'
 
 export default function About() {
   return (
-    <section id="about" className="section">
-      <div className="container-inner">
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))',
-            gap: '4rem',
-            alignItems: 'start',
-          }}
-        >
-          {/* Left — identity narrative */}
-          <div>
-            <FadeIn>
-              <span className="section-eyebrow">Identity</span>
-              <h2 className="section-heading mb-6">
-                Builder × Researcher × Writer
-              </h2>
-
-              {/* Three pillars */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
-                {siteConfig.pillars.map((pillar) => (
-                  <div
-                    key={pillar.label}
-                    style={{
-                      display: 'flex',
-                      gap: '1rem',
-                      alignItems: 'flex-start',
-                    }}
-                  >
-                    <span
-                      style={{
-                        display: 'inline-block',
-                        width: '6px',
-                        height: '6px',
-                        borderRadius: '50%',
-                        background: 'var(--cherry-pink)',
-                        marginTop: '0.4rem',
-                        flexShrink: 0,
-                      }}
-                    />
-                    <div>
-                      <span
-                        className="font-semibold"
-                        style={{ fontSize: '0.9rem', color: 'var(--text-primary)', display: 'block' }}
-                      >
-                        {pillar.label}
-                      </span>
-                      <span className="mono-label" style={{ lineHeight: 1.6 }}>
-                        {pillar.description}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <p
-                style={{
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.75,
-                  fontSize: '0.95rem',
-                  marginBottom: '1rem',
-                }}
-              >
-                {siteConfig.about.primary}
-              </p>
-              <p
-                style={{
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.75,
-                  fontSize: '0.95rem',
-                }}
-              >
-                {siteConfig.about.secondary}
-              </p>
-            </FadeIn>
+    <section id="about" className="spec-section">
+      <div className="spec-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Left 4 cols — Engineering approach */}
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink-primary mb-3">
+              Engineering Stack &amp; Background
+            </h2>
+            <p className="text-sm text-ink-secondary leading-relaxed mb-4">
+              {siteConfig.about.primary}
+            </p>
+            <p className="text-sm text-ink-secondary leading-relaxed">
+              {siteConfig.about.secondary}
+            </p>
           </div>
 
-          {/* Right — stack layers */}
-          <FadeIn delay={0.15}>
-            <div>
-              <span className="section-eyebrow">Build Surface</span>
-              <h3
-                className="font-display font-bold mb-6"
-                style={{ fontSize: '1.2rem', color: 'var(--text-primary)' }}
-              >
-                Technical Competence by Layer
-              </h3>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {siteConfig.stack.map((layer, i) => (
-                  <div
-                    key={layer.layer}
-                    className="card"
-                    style={{ padding: '1rem 1.25rem' }}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'baseline',
-                        gap: '0.75rem',
-                        marginBottom: '0.5rem',
-                      }}
-                    >
+          {/* Right 8 cols — 4-layer structured stack + Education/Incubators */}
+          <div className="lg:col-span-8 flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {siteConfig.stack.map((group) => (
+                <div key={group.layer} className="spec-panel p-5">
+                  <h3 className="text-sm font-semibold text-ink-primary mb-3 pb-2 border-b border-ruleSubtle">
+                    {group.layer}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
                       <span
-                        className="mono-label"
-                        style={{ color: 'var(--cherry-pink)', fontSize: '0.65rem' }}
+                        key={item}
+                        className="font-mono text-xs px-2.5 py-1 rounded bg-canvas text-ink-secondary border border-rule"
                       >
-                        L{i + 1}
+                        {item}
                       </span>
-                      <span
-                        className="font-semibold"
-                        style={{ fontSize: '0.82rem', color: 'var(--text-primary)' }}
-                      >
-                        {layer.layer}
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                      {layer.items.map((item) => (
-                        <span key={item} className="mono-label">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+              ))}
+            </div>
+
+            <div className="spec-panel p-6">
+              <h3 className="text-sm font-semibold text-ink-primary mb-4">
+                Incubators, Fellowships &amp; Education
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <p className="font-medium text-ink-primary">Uniswap Hook Incubator (Cohort 11)</p>
+                  <p className="text-xs text-ink-secondary">Atrium Academy · Oct – Dec 2026</p>
+                </div>
+                <div>
+                  <p className="font-medium text-ink-primary">Web3Bridge (Cohort XIV)</p>
+                  <p className="text-xs text-ink-secondary">Smart Contract Alumnus · Lagos, May 2026</p>
+                </div>
+                <div>
+                  <p className="font-medium text-ink-primary">University of the People</p>
+                  <p className="text-xs text-ink-secondary">Degree-Seeking Student · Admitted May 2026</p>
+                </div>
+                <div>
+                  <p className="font-medium text-ink-primary">Dev3pack Solana Rust &amp; Encode Remix AI</p>
+                  <p className="text-xs text-ink-secondary">Bootcamp Participant &amp; Certified · 2026</p>
+                </div>
               </div>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </div>
     </section>

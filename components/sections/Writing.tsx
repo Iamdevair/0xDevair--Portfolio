@@ -1,204 +1,81 @@
-'use client'
-
-import { useState } from 'react'
-import FadeIn from '@/components/FadeIn'
 import { formatPubDate, type MediumArticle } from '@/lib/medium'
 import { siteConfig } from '@/content/siteConfig'
 
-function ArticleCard({ article, index }: { article: MediumArticle; index: number }) {
-  const [hovered, setHovered] = useState(false)
-
+export function WritingClient({ articles }: { articles: MediumArticle[] }) {
   return (
-    <FadeIn delay={index * 0.07}>
-      <a
-        href={article.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="card"
-        style={{
-          display: 'block',
-          padding: '1.25rem 1.5rem',
-          textDecoration: 'none',
-          cursor: 'pointer',
-        }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-      >
-        {/* Top row */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            marginBottom: hovered ? '0.75rem' : '0',
-            transition: 'margin 0.25s ease',
-          }}
-        >
-          <div style={{ flexGrow: 1 }}>
-            {/* Categories */}
-            {article.categories.length > 0 && (
-              <div
-                style={{
-                  display: 'flex',
-                  gap: '0.4rem',
-                  flexWrap: 'wrap',
-                  marginBottom: '0.6rem',
-                }}
-              >
-                {article.categories.slice(0, 2).map((cat) => (
-                  <span key={cat} className="tag-pill">
-                    {cat}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Title */}
-            <h3
-              className="font-display font-semibold"
-              style={{
-                fontSize: '0.95rem',
-                color: hovered ? 'var(--cherry-pink)' : 'var(--text-primary)',
-                lineHeight: 1.45,
-                transition: 'color 0.2s ease',
-              }}
-            >
-              {article.title}
-            </h3>
-          </div>
-
-          {/* Arrow */}
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            style={{
-              color: hovered ? 'var(--cherry-pink)' : 'var(--text-tertiary)',
-              transition: 'color 0.2s ease, transform 0.2s ease',
-              transform: hovered ? 'translate(2px, -2px)' : 'none',
-              flexShrink: 0,
-              marginTop: '0.15rem',
-            }}
-            aria-hidden="true"
-          >
-            <path d="M7 17L17 7M17 7H7M17 7v10" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-
-        {/* Hover preview — smooth height transition */}
-        <div
-          style={{
-            maxHeight: hovered ? '80px' : '0',
-            overflow: 'hidden',
-            transition: 'max-height 0.3s ease',
-          }}
-        >
-          <p
-            style={{
-              fontSize: '0.82rem',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.65,
-              paddingBottom: '0.75rem',
-            }}
-          >
-            {article.preview}
-          </p>
-        </div>
-
-        {/* Date — always visible */}
-        <div
-          className="mono-label"
-          style={{
-            borderTop: '1px solid var(--border-subtle)',
-            paddingTop: '0.6rem',
-            marginTop: hovered ? '0' : '0.75rem',
-            transition: 'margin 0.25s ease',
-          }}
-        >
-          {formatPubDate(article.pubDate)}
-        </div>
-      </a>
-    </FadeIn>
-  )
-}
-
-type Props = {
-  articles: MediumArticle[]
-}
-
-export function WritingClient({ articles }: Props) {
-  return (
-    <section id="writing" className="section" style={{ background: 'var(--bg-secondary)' }}>
-      <div className="container-inner">
-        {/* Header */}
-        <FadeIn>
-          <div style={{ marginBottom: '3rem' }}>
-            <span className="section-eyebrow">What I Write</span>
-            <h2 className="section-heading mb-3">Technical Writing & Research</h2>
-            <p className="section-sub">
-              Translating depth into clarity. Smart contract systems, cryptography, protocol
-              economics, and the mathematics of decentralised infrastructure.
+    <section id="writing" className="spec-section">
+      <div className="spec-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Left 4 cols */}
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink-primary mb-3">
+              Technical Writing
+            </h2>
+            <p className="text-sm text-ink-secondary leading-relaxed mb-4">
+              26 long-form articles on EVM internals, AMM mathematics, smart contract security, and
+              autonomous agent architecture (including publication in{' '}
+              <span className="text-ink-primary font-medium">Block Magnates</span>).
             </p>
-            <div className="mono-label mt-3" style={{ opacity: 0.5 }}>
-              Auto-pulled from{' '}
+            <p className="font-mono text-xs text-ink-muted mb-6">
+              Live RSS feed from{' '}
               <a
                 href={siteConfig.links.medium}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--cherry-pink)', textDecoration: 'none' }}
+                className="text-copper hover:underline"
               >
-                medium.com/@0xdevair
-              </a>{' '}
-              · Updates every 24 hours
-            </div>
-          </div>
-        </FadeIn>
-
-        {/* Article grid */}
-        {articles.length === 0 ? (
-          <div className="fallback-state">
-            Medium feed temporarily unavailable.{' '}
+                iamdevair.medium.com
+              </a>
+            </p>
             <a
               href={siteConfig.links.medium}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: 'var(--cherry-pink)' }}
+              className="btn-outline !text-xs font-mono"
             >
-              Read directly on Medium ↗
+              Read all 26 articles
             </a>
           </div>
-        ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
-              gap: '1rem',
-            }}
-          >
-            {articles.map((article, i) => (
-              <ArticleCard key={article.link} article={article} index={i} />
+
+          {/* Right 8 cols — Clean editorial index */}
+          <div className="lg:col-span-8 spec-panel divide-y divide-ruleSubtle overflow-hidden">
+            {articles.map((article) => (
+              <a
+                key={article.title + article.pubDate}
+                href={article.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block p-5 sm:p-6 hover:bg-surfaceHover/60 transition-colors no-underline group"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {article.categories.slice(0, 3).map((cat) => (
+                      <span
+                        key={cat}
+                        className="font-mono text-[11px] text-copper"
+                      >
+                        {cat}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="font-mono text-xs text-ink-muted">
+                    {formatPubDate(article.pubDate)}
+                  </span>
+                </div>
+
+                <h3 className="text-base font-semibold text-ink-primary group-hover:text-copper transition-colors mb-2">
+                  {article.title}
+                </h3>
+
+                {article.preview && (
+                  <p className="text-sm text-ink-secondary leading-relaxed max-w-[68ch]">
+                    {article.preview}
+                  </p>
+                )}
+              </a>
             ))}
           </div>
-        )}
-
-        {/* View all CTA */}
-        <FadeIn delay={0.3}>
-          <div style={{ marginTop: '2.5rem', textAlign: 'center' }}>
-            <a
-              href={siteConfig.links.medium}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-              style={{ display: 'inline-flex' }}
-            >
-              View all articles on Medium ↗
-            </a>
-          </div>
-        </FadeIn>
+        </div>
       </div>
     </section>
   )
