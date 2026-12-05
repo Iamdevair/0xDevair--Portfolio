@@ -19,12 +19,14 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://0x-devair-portfolio.vercel.app'),
   title: {
-    default: 'Emmanuel Okechi (Devair) — Smart Contract & Agentic Finance Engineer',
-    template: '%s | Emmanuel Okechi (Devair)',
+    default: 'Iamdevair — Smart Contract & Agentic Finance Engineer',
+    template: '%s | Iamdevair',
   },
   description:
-    'Solidity & DeFi protocol engineer building Uniswap v4 hooks, AI-assisted smart contract audit tooling (DeTest, PrePosv), and policy-gated agentic payment infrastructure (x402, ERC-8004, MCP).',
+    'Deterministic Solidity protocols, Uniswap v4 hooks, AI-assisted smart contract audit tooling (DeTest, PrePosv), and policy-gated agentic payment infrastructure (x402, ERC-8004, MCP).',
   keywords: [
+    'Iamdevair',
+    'Devair',
     'Smart Contract Developer',
     'Solidity',
     'DeFi Protocol Engineer',
@@ -34,25 +36,32 @@ export const metadata: Metadata = {
     'MCP',
     'x402',
     'ERC-8004',
-    'Iamdevair',
-    'Emmanuel Okechi',
   ],
-  authors: [{ name: 'Emmanuel Okechi (Devair)', url: 'https://github.com/Iamdevair' }],
+  authors: [{ name: 'Iamdevair', url: 'https://github.com/Iamdevair' }],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://0x-devair-portfolio.vercel.app',
-    siteName: 'Emmanuel Okechi (Devair)',
-    title: 'Emmanuel Okechi (Devair) — Smart Contract & Agentic Finance Engineer',
+    siteName: 'Iamdevair',
+    title: 'Iamdevair — Smart Contract & Agentic Finance Engineer',
     description:
-      'Deterministic smart contract protocols, AI-assisted security tooling, and policy-gated agent infrastructure.',
+      'Deterministic Solidity protocols, Uniswap v4 hooks, AI-assisted audit tooling, and x402 / MCP agent infrastructure.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Iamdevair — Smart Contract, DeFi & Agentic Finance Engineer',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Emmanuel Okechi (Devair) — Smart Contract & Agentic Finance Engineer',
+    title: 'Iamdevair — Smart Contract & Agentic Finance Engineer',
     description:
-      'Uniswap Hook Incubator (UHI11) · Web3Bridge Cohort XIV · Lendvest Bug Bounty Researcher.',
+      'Uniswap Hook Incubator (UHI11) · Lendvest Bug Bounty · 34★ OSS Tooling · Web3Bridge XIV.',
     creator: '@Iamdevair',
+    images: ['/og-image.png'],
   },
 }
 

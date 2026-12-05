@@ -4,18 +4,35 @@ import { proofItems } from '@/content/proof'
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+    <section id="hero" className="relative pt-14 pb-20 md:pt-22 md:pb-28 overflow-hidden">
       <div className="hero-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
 
       <div className="spec-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Left 7 columns — Direct engineering statement */}
+          {/* Left 7 columns — Direct engineering statement + brand identity */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-surface border border-rule mb-6">
-              <span className="w-2 h-2 rounded-full bg-jade" aria-hidden="true" />
-              <span className="font-mono text-xs text-ink-secondary">
-                Open to remote Smart Contract, DeFi &amp; Agentic Infra roles
-              </span>
+            <div className="flex flex-wrap items-center gap-4 mb-7">
+              <img
+                src="/avatar.jpg"
+                alt="Emmanuel Okechi (Iamdevair)"
+                width={56}
+                height={56}
+                className="w-14 h-14 rounded-full object-cover border-2 border-copper shadow-sm shrink-0"
+              />
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-base font-semibold text-ink-primary">
+                    {siteConfig.name}
+                  </span>
+                  <span className="font-mono text-xs text-copper">@{siteConfig.handle}</span>
+                </div>
+                <div className="inline-flex items-center gap-2 mt-1">
+                  <span className="w-2 h-2 rounded-full bg-jade" aria-hidden="true" />
+                  <span className="font-mono text-xs text-ink-secondary">
+                    Open to remote Smart Contract, DeFi &amp; Agentic Infra roles
+                  </span>
+                </div>
+              </div>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-tight text-ink-primary leading-[1.14] mb-6 max-w-[22ch]">
@@ -44,7 +61,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right 5 columns — The memorable element: Verified Engineering Ledger */}
+          {/* Right 5 columns — Verified Engineering Ledger */}
           <aside
             aria-label="Verified credentials and engineering record"
             className="lg:col-span-5 spec-panel overflow-hidden"

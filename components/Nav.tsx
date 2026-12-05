@@ -21,10 +21,16 @@ export default function Nav() {
         <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
           <Link
             href="/"
-            className="flex items-baseline gap-2 text-ink-primary no-underline hover:text-copper transition-colors"
+            className="flex items-center gap-2.5 text-ink-primary no-underline hover:text-copper transition-colors"
           >
-            <span className="font-semibold tracking-tight text-sm">Emmanuel Okechi</span>
-            <span className="font-mono text-xs text-ink-muted">@{siteConfig.handle}</span>
+            <img
+              src="/avatar.jpg"
+              alt="Iamdevair"
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-full object-cover border border-copper/70 shrink-0"
+            />
+            <span className="font-semibold tracking-tight text-sm">{siteConfig.handle}</span>
           </Link>
 
           <ul className="hidden md:flex items-center gap-7 list-none">
