@@ -44,7 +44,7 @@ const CURATED_REPOS: CuratedSpec[] = [
     displayTitle: 'CuratorVault (Uniswap v4 Hook)',
     category: 'DeFi Protocol · Uniswap v4',
     description:
-      'Actively managed Uniswap v4 hook system shipped for the Atrium Academy / Uniswap Foundation UHI11 Hookathon. Implements transparent inventory-skew dynamic fees (SkewFee) to compensate LPs for adverse selection without opaque off-chain curation.',
+      'Actively managed, performance-gated liquidity vault and Uniswap v4 hook shipped for the Atrium Academy / Uniswap Foundation UHI11 Hookathon. Curators manage tick ranges and earn swap hook fees only while the vault liquidity is in range.',
     defaultLang: 'Solidity',
     defaultStars: 0,
     topics: ['Uniswap v4', 'Solidity', 'Foundry', 'Dynamic Fees'],
